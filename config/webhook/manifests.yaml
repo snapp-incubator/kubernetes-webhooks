@@ -10,6 +10,27 @@ webhooks:
     service:
       name: webhook-service
       namespace: system
+      path: /validate-proxy-connect
+  failurePolicy: Fail
+  name: vproxyconnect-v1.spcld.io
+  rules:
+  - apiGroups:
+    - ""
+    apiVersions:
+    - v1
+    operations:
+    - CONNECT
+    resources:
+    - pods/proxy
+    - services/proxy
+    - nodes/proxy
+  sideEffects: None
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    service:
+      name: webhook-service
+      namespace: system
       path: /validate--v1-service
   failurePolicy: Fail
   name: vservice-v1.spcld.io

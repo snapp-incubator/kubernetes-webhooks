@@ -192,6 +192,7 @@ func main() {
 			setupLog.Error(err, "unable to create webhook", "webhook", "Service")
 			os.Exit(1)
 		}
+		webhookv1.SetupProxyConnectWebhookWithManager(mgr)
 	}
 	// +kubebuilder:scaffold:builder
 
